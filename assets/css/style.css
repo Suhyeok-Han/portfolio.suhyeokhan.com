@@ -153,3 +153,22 @@ ol, ul { list-style:none; }
 .langs a { color:var(--mute); }
 .langs a:hover, .langs a[aria-current] { color:var(--fg); }
 :lang(ja) body, html:lang(ja) body { word-break:normal; line-break:strict; }
+
+/* 책 열람 (KASINA 가이드라인) */
+.story .book-open { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(24px,4vw,56px); align-items:center; margin:28px 0; }
+.viewer-open { display:block; padding:0; border:0; background:none; cursor:zoom-in; position:relative; }
+.viewer-open img { width:100%; display:block; transition:opacity .3s; }
+.viewer-open:hover img { opacity:.8; }
+.book-open .text .work-link { margin-top:18px; cursor:pointer; background:none; border:0; color:var(--fg); font:inherit; font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; padding:0; }
+.vw-on, .vw-on body { overflow:hidden; }
+.viewer { position:fixed; inset:0; z-index:100; background:var(--bg); display:grid; grid-template-rows:auto 1fr auto; }
+.viewer[hidden] { display:none; }
+.vw-top { display:flex; align-items:center; gap:18px; padding:16px var(--pad); font-size:12px; letter-spacing:.08em; }
+.vw-t { text-transform:uppercase; } .vw-n { color:var(--mute); font-variant-numeric:tabular-nums; margin-left:auto; }
+.vw-x, .vw-p, .vw-f { background:none; border:0; color:var(--fg); cursor:pointer; font:300 28px/1 var(--font); padding:8px 14px; }
+.vw-x { font-size:18px; }
+.vw-p:hover, .vw-f:hover, .vw-x:hover { color:var(--mute); }
+.vw-stage { display:grid; grid-template-columns:auto 1fr auto; align-items:center; min-height:0; padding:0 8px; }
+.vw-stage img { max-width:100%; max-height:calc(100dvh - 140px); margin:auto; display:block; object-fit:contain; user-select:none; }
+.vw-s { margin:0 var(--pad) 22px; accent-color:#ddd; }
+@media (max-width:640px) { .story .book-open { grid-template-columns:1fr; } .vw-p, .vw-f { padding:8px 4px; font-size:22px; } }
