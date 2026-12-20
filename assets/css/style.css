@@ -88,6 +88,8 @@ ol, ul { list-style:none; }
 .label .room-l { font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--mute); }
 .figs { display:grid; gap:14px; margin-bottom:48px; }
 .figs figure img { width:100%; }
+.figs .row { display:grid; gap:14px; }
+.figs .row.two { grid-template-columns:1fr 1fr; align-items:start; }
 .void-fig { aspect-ratio:16/10; }
 .text { max-width:36em; }
 .text p + p { margin-top:1em; }
@@ -119,6 +121,7 @@ ol, ul { list-style:none; }
   .side, .side-closed .side { top:92px; }
   .side-toggle { top:104px; }
   .feature { grid-template-columns:1fr; }
+  .figs .row.two { grid-template-columns:1fr; }
   .index { grid-template-columns:1fr 1fr; }
   .index .push { grid-column:auto; }
   .mark { grid-template-columns:1fr; justify-items:center; gap:8px; }
