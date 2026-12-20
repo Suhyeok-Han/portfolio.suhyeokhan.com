@@ -104,14 +104,16 @@ ol, ul { list-style:none; }
 .story .row { display:grid; gap:14px; align-items:start; }
 .story .row.two { grid-template-columns:1fr 1fr; }
 .story .row.three { grid-template-columns:repeat(3,1fr); }
-.story .row.side { grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:clamp(24px,4vw,56px); margin:28px 0; }
-.story .row.side .text { margin:0; align-self:center; }
+.story .row.split { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(24px,4vw,56px); margin:28px 0; align-items:center; }
+.story .row.split .text { margin:0; }
+.story .row.narrow { max-width:min(480px,70%); margin:8px 0 28px; }
 .story > .text { max-width:36em; margin:40px 0; }
 .story .text p { line-height:1.85; }
 .story .sub-h { margin:64px 0 0; padding-top:14px; border-top:1px solid var(--line); font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
 .story .sub-h + .text { margin-top:18px; }
 @media (max-width:640px) {
-  .story .row.two, .story .row.three, .story .row.side { grid-template-columns:1fr; }
+  .story .row.two, .story .row.three, .story .row.split { grid-template-columns:1fr; }
+  .story .row.narrow { max-width:none; }
 }
 
 /* ---------- 색인 + 워드마크 (메인과 같음) ---------- */
@@ -134,7 +136,7 @@ ol, ul { list-style:none; }
 @media (max-width:640px) {
   .top { grid-template-columns:1fr; height:auto; padding-top:16px; padding-bottom:12px; row-gap:10px; }
   .top .menu { justify-self:start; gap:16px; }
-  .top .r { display:none; }
+  .top .r { position:absolute; right:var(--pad); top:16px; }
   .side, .side-closed .side { top:92px; }
   .side-toggle { top:104px; }
   .feature { grid-template-columns:1fr; }
@@ -144,3 +146,10 @@ ol, ul { list-style:none; }
   .mark { grid-template-columns:1fr; justify-items:center; gap:8px; }
   .mark span:last-child { justify-self:center; }
 }
+
+/* 언어 전환 (메인 사이트와 같음) */
+.top .r { justify-self:end; }
+.langs { display:flex; gap:10px; font-size:12px; letter-spacing:.1em; }
+.langs a { color:var(--mute); }
+.langs a:hover, .langs a[aria-current] { color:var(--fg); }
+:lang(ja) body, html:lang(ja) body { word-break:normal; line-break:strict; }
